@@ -2,6 +2,10 @@
 
 - https://www.elastic.co/guide/en/kibana/current/setup.html
 
+# SSL - SearchGuard
+
+https://github.com/floragunncom/search-guard
+
 # Testing
 
 Importing csv into logstash:
