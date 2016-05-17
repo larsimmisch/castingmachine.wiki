@@ -11,9 +11,13 @@ Convert letsencrypt certificates:
 - https://community.letsencrypt.org/t/how-to-use-the-certificate-for-tomcat/3677/2
 
 ```
-openssl pkcs12 -export -in /etc/letsencrypt/live/cm.ibp.de/fullchain.pem -inkey /etc/letsencrypt/live/cm.ibp.de/privkey.pem -out fullchain_and_key.p12 -name es
+openssl pkcs12 -export -in /etc/letsencrypt/live/cm.ibp.de/fullchain.pem \
+    -inkey /etc/letsencrypt/live/cm.ibp.de/privkey.pem \ 
+    -out fullchain_and_key.p12 -name es
 
-keytool -importkeystore -deststorepass geheim -destkeypass geheim -destkeystore keystore.jks -srckeystore fullchain_and_key.p12 -srcstoretype PKCS12 -srcstorepass geheim -alias es
+keytool -importkeystore -deststorepass geheim -destkeypass geheim \
+    -destkeystore keystore.jks -srckeystore fullchain_and_key.p12 \
+    -srcstoretype PKCS12 -srcstorepass geheim -alias es
 ```
 
 # SSL proxying through nginx
