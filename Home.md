@@ -33,20 +33,20 @@ server {
 	listen 443 ssl default_server;
 	listen [::]:443 ssl default_server;
 	
-        server_name cm.ibp.de;
+	server_name cm.ibp.de;
 
-        ssl_certificate /etc/letsencrypt/live/cm.ibp.de/fullchain.pem;
-        ssl_certificate_key /etc/letsencrypt/live/cm.ibp.de/privkey.pem;
+	ssl_certificate /etc/letsencrypt/live/cm.ibp.de/fullchain.pem;
+	ssl_certificate_key /etc/letsencrypt/live/cm.ibp.de/privkey.pem;
 
 	root /var/www/html;
 
 	server_name _;
 
 	location / {
-    		auth_basic "CastingMachine kibana";
-    		auth_basic_user_file /etc/nginx/conf.d/kibana.htpasswd;
-    		proxy_pass http://kibana_backend;
-  	}
+		auth_basic "CastingMachine kibana";
+		auth_basic_user_file /etc/nginx/conf.d/kibana.htpasswd;
+		proxy_pass http://kibana_backend;
+	}
 }
 ```
 
